@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Love Quiz 💗 Liya</title>
+
+<style>
+body{
+    font-family:Arial;
+    text-align:center;
+    background:linear-gradient(135deg,#ffe6f0,#fff0f5);
+    padding:40px;
+}
+
+h1{
+    color:#ff4f87;
+}
+
+/* QUIZ BOX */
+.quiz-box{
+    background:white;
+    display:inline-block;
+    padding:30px;
+    border-radius:20px;
+    max-width:650px;
+    box-shadow:0 10px 25px rgba(255,105,180,0.2);
+    text-align:left;
+}
+
+.q{
+    margin:15px 0 5px;
+    color:#ff4f87;
+    font-weight:bold;
+}
+
+select{
+    width:100%;
+    padding:8px;
+    border-radius:10px;
+    border:1px solid #ffb6c1;
+}
+
+.btn{
+    margin-top:20px;
+    padding:12px 25px;
+    background:#ff4f87;
+    color:white;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.result{
+    margin-top:20px;
+    color:#ff6fa5;
+    font-size:18px;
+    text-align:center;
+}
+
+/* POPUP */
+.popup{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    justify-content:center;
+    align-items:center;
+    z-index:10;
+}
+
+.popup-box{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    font-size:22px;
+    color:#ff4f87;
+}
+
+/* VIDEO SCREEN */
+#videoScreen{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:black;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:999;
+}
+
+video{
+    width:80%;
+    border-radius:15px;
+}
+
+/* BACK BUTTON */
+#backBtn{
+    display:none;
+    margin-top:20px;
+    padding:12px 25px;
+    background:#ff4f87;
+    color:white;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    cursor:pointer;
+    box-shadow:0 5px 15px rgba(255,105,180,0.3);
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>💗 Love Quiz for Liya 🐱</h1>
+
+<div class="quiz-box">
+
+<!-- Q1 -->
+<div class="q">1. Where did we first meet? 🏬</div>
+<select id="q1">
+    <option value="">Choose</option>
+    <option value="correct">Billion Shopping Mall</option>
+    <option value="wrong">Aeon Mall</option>
+    <option value="wrong">Sunway Pyramid</option>
+    <option value="wrong">Mixue</option>
+</select>
+
+<!-- Q2 -->
+<div class="q">2. Husby favourite food? 🍜</div>
+<select id="q2">
+    <option value="">Choose</option>
+    <option value="wrong">Pizza</option>
+    <option value="correct">Tomyam / Spicy food</option>
+    <option value="wrong">Burger</option>
+    <option value="wrong">Fried chicken</option>
+</select>
+
+<!-- Q3 -->
+<div class="q">3. Course? 📚</div>
+<select id="q3">
+    <option value="">Choose</option>
+    <option value="wrong">Business</option>
+    <option value="correct">Information System</option>
+    <option value="wrong">Engineering</option>
+    <option value="wrong">Medicine</option>
+</select>
+
+<!-- Q4 -->
+<div class="q">4. University? 🎓</div>
+<select id="q4">
+    <option value="">Choose</option>
+    <option value="wrong">UM</option>
+    <option value="correct">UTP</option>
+    <option value="wrong">UiTM</option>
+    <option value="wrong">USM</option>
+</select>
+
+<!-- Q5 -->
+<div class="q">5. Favourite sport? 🏸</div>
+<select id="q5">
+    <option value="">Choose</option>
+    <option value="wrong">Football</option>
+    <option value="correct">Tennis</option>
+    <option value="wrong">Basketball</option>
+    <option value="wrong">Running</option>
+</select>
+
+<button class="btn" onclick="checkQuiz()">Check Score 💗</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<!-- POPUP -->
+<div id="popup" class="popup">
+    <div class="popup-box">
+        🐱💖 CONGRATULATIONS LIYA 💖🐱
+    </div>
+</div>
+
+<!-- VIDEO SCREEN -->
+<div id="videoScreen">
+    <video id="catVideo">
+        <source src="1.mp4" type="video/mp4">
+    </video>
+
+    <button id="backBtn" onclick="forever_love_liya.html">🏠 Back to Home</button>
+</div>
+
+<script>
+function checkQuiz(){
+
+    let q1v = q1.value;
+    let q2v = q2.value;
+    let q3v = q3.value;
+    let q4v = q4.value;
+    let q5v = q5.value;
+
+    // ❌ MUST ANSWER ALL
+    if(q1v === "" || q2v === "" || q3v === "" || q4v === "" || q5v === ""){
+        alert("💗 Please answer ALL questions first!");
+        return;
+    }
+
+    let score = 0;
+
+    if(q1v === "correct") score++;
+    if(q2v === "correct") score++;
+    if(q3v === "correct") score++;
+    if(q4v === "correct") score++;
+    if(q5v === "correct") score++;
+
+    document.getElementById("result").innerHTML =
+        "💗 Score: " + score + "/5";
+
+    // SHOW POPUP
+    document.getElementById("popup").style.display = "flex";
+
+    setTimeout(function(){
+
+        document.getElementById("popup").style.display = "none";
+
+        let screen = document.getElementById("videoScreen");
+        let video = document.getElementById("catVideo");
+        let backBtn = document.getElementById("backBtn");
+
+        screen.style.display = "flex";
+
+        video.pause();
+        video.currentTime = 0;
+        video.play();
+
+        // when video ends → show back button
+        video.onended = function(){
+            backBtn.style.display = "block";
+        };
+
+    }, 2000);
+}
+
+// BACK HOME FUNCTION
+function goHome(){
+    let screen = document.getElementById("videoScreen");
+    let video = document.getElementById("catVideo");
+
+    video.pause();
+    video.currentTime = 0;
+    video.src = "";
+
+    screen.style.display = "none";
+
+    window.location.href = "forever_love_liya.html";
+}
+</script>
+
+</body>
+</html>

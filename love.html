@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Love Story 💗 Liya</title>
+
+<style>
+body{
+    font-family:Arial;
+    text-align:center;
+    background:linear-gradient(135deg,#ffe6f0,#fff0f5);
+    padding:40px;
+}
+
+h1{
+    color:#ff4f87;
+}
+
+.btn{
+    display:inline-block;
+    margin:8px;
+    padding:12px 20px;
+    background:#ff4f87;
+    color:white;
+    border-radius:25px;
+    text-decoration:none;
+    cursor:pointer;
+    border:none;
+    font-size:16px;
+}
+
+.card{
+    margin-top:20px;
+    background:white;
+    display:inline-block;
+    padding:25px;
+    border-radius:20px;
+    max-width:600px;
+    box-shadow:0 10px 25px rgba(255,105,180,0.2);
+    text-align:left;
+}
+
+p{
+    color:#ff6fa5;
+    line-height:1.6;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>💌 Love Story for Liya 💗</h1>
+
+<!-- BUTTONS -->
+<a class="btn" href="part1.html">Part 1 💗</a>
+<a class="btn" href="part2.html">Part 2 🐱</a>
+<a class="btn" href="part3.html">Part 3 ✨</a>
+<a class="btn" href="part4.html">Part 4 💞</a>
+<a class="btn" href="part5.html">Part 5 💖</a>
+
+<!-- STORY BOX -->
+<div class="card" id="story">
+<p>Click a part to read your love story 💗</p>
+</div>
+
+<a href="forever_love_liya.html" class="btn" style="margin-top:20px;">🏠 Back Home</a>
+
+<script>
+function show(part){
+    let text = "";
+
+    if(part == 1){
+        text = "💗 Part 1: The day I met you, everything changed. My world became brighter just because of you.";
+    }
+    else if(part == 2){
+        text = "🐱 Part 2: I started noticing how cute you are, especially when you talk about cats 😻";
+    }
+    else if(part == 3){
+        text = "✨ Part 3: Every conversation with you made me happier and more peaceful inside.";
+    }
+    else if(part == 4){
+        text = "💞 Part 4: I realized I don’t just like you… I truly care about you deeply.";
+    }
+    else if(part == 5){
+        text = "💖 Part 5: And now, I just want to stay with you, support you, and love you forever, Liya 💗";
+    }
+
+    document.getElementById("story").innerHTML = "<p>" + text + "</p>";
+}
+</script>
+
+</body>
+</html>
